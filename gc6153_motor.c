@@ -60,18 +60,18 @@ module_param(nolimits, int, 0644);
 static int debug;
 module_param(debug, int, 0644);
 
-static int ircut_day = 1;
+static int ircut_day = 2;
 module_param(ircut_day, int, 0644);
-MODULE_PARM_DESC(ircut_day, "0x16 value that drives the IR-cut to day (UNVERIFIED on silicon)");
+MODULE_PARM_DESC(ircut_day, "0x16 value that puts the IR-cut filter in (day)");
 
-static int ircut_night = 2;
+static int ircut_night = 1;
 module_param(ircut_night, int, 0644);
-MODULE_PARM_DESC(ircut_night, "0x16 value that drives the IR-cut to night (UNVERIFIED on silicon)");
+MODULE_PARM_DESC(ircut_night, "0x16 value that takes the IR-cut filter out (night)");
 
 static int ircut_pulse_ms = 200;
 module_param(ircut_pulse_ms, int, 0644);
 
-static int ircut_release = 1;
+static int ircut_release;
 module_param(ircut_release, int, 0644);
 MODULE_PARM_DESC(ircut_release, "Send the vendor's trailing 0x16=3 pulse after the main pulse");
 

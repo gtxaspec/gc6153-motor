@@ -33,9 +33,9 @@ make KDIR=/path/to/kernel ARCH=mips CROSS_COMPILE=mipsel-linux- modules
 | `invert_x`, `invert_y` | 0 | invert an axis |
 | `torque` | 0 | drive current: 0 high (0x7f), 1 medium (0x60), 2 low (0x40) |
 | `poll_ms` | 100 | position poll period used to detect the end of a move |
-| `ircut_day`, `ircut_night` | 1, 2 | value written to 0x16 for each IR-cut state |
+| `ircut_day`, `ircut_night` | 2, 1 | value written to 0x16 to put the filter in (day) or take it out (night) |
 | `ircut_pulse_ms` | 200 | IR-cut drive pulse length |
-| `ircut_release` | 1 | send the trailing 0x16=3 pulse after the main pulse |
+| `ircut_release` | 0 | send the vendor's trailing 0x16=3 pulse after the main pulse |
 
 `modinfo motor.ko` lists every parameter.
 
@@ -95,9 +95,10 @@ stop and declares that position zero.
 
 ### IR-cut
 
-Write 0x15 = 0x7f, then pulse 0x16 as an H-bridge for 200 ms and return it to 0:
-1 for day, 2 for night (the vendor swaps these on some boards), then optionally
-3 for 200 ms as a release pulse.
+Write 0x15 = 0x7f, then pulse 0x16 as an H-bridge for 200 ms and return it to 0.
+On the okam QC5, 2 puts the filter in (day) and 1 takes it out (night); one
+output drives the filters of both lenses. The vendor follows the main pulse with
+0x16 = 3 for 200 ms; the driver skips it unless `ircut_release=1`.
 
 ## License
 
