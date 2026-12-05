@@ -10,6 +10,8 @@ so existing userspace (thingino-motors) works unchanged, and a
 `/dev/gc6153_ir_cut` node for the IR-cut. The module is named `motor.ko` for the
 same reason.
 
+![GC6153 on an okam QC5 board, next to the IR-cut connector](docs/gc6153.jpg)
+
 It talks to the I2C adapter directly rather than binding as an I2C client, so
 the same source builds on the vendor 3.10 kernel and on 7.x.
 
